@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Basics - Interactive Lesson</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #24292e, #40464d);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .github-logo {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #0366d6;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #f1f8ff;
+        }
+
+        .lesson-section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .lesson-section h2 {
+            color: #24292e;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #0366d6;
+        }
+
+        .lesson-section h3 {
+            color: #586069;
+            margin: 25px 0 15px 0;
+        }
+
+        .code-block {
+            background: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 16px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .command {
+            background: #24292e;
+            color: #f6f8fa;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .command::before {
+            content: "$ ";
+            color: #28a745;
+        }
+
+        .tip {
+            background: #f1f8ff;
+            border-left: 4px solid #0366d6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .warning {
+            background: #fffbdd;
+            border-left: 4px solid #ffd33d;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .exercise {
+            background: #f0fff4;
+            border: 2px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .exercise h4 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            background: #e1e4e8;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #28a745, #34d058);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .checklist li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .checklist li::before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #586069;
+            font-size: 1.2em;
+        }
+
+        .checklist li.completed::before {
+            content: "✓";
+            color: #28a745;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #586069;
+            border-top: 1px solid #e1e4e8;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .lesson-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <svg class="github-logo" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            <h1>GitHub Basics</h1>
+            <p class="subtitle">Master version control and collaborative development</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#setup">Setup</a></li>
+                <li><a href="#basics">Basic Commands</a></li>
+                <li><a href="#workflow">Workflow</a></li>
+                <li><a href="#collaboration">Collaboration</a></li>
+                <li><a href="#exercises">Exercises</a></li>
+            </ul>
+        </nav>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <section id="introduction" class="lesson-section">
+            <h2>What is GitHub?</h2>
+            <p>GitHub is a web-based platform that uses Git for version control, allowing developers to collaborate on projects, track changes, and manage code repositories.</p>
+            
+            <h3>Key Concepts</h3>
+            <ul>
+                <li><strong>Repository (Repo):</strong> A project folder that contains all your files and their history</li>
+                <li><strong>Commit:</strong> A saved snapshot of your project at a specific point in time</li>
+                <li><strong>Branch:</strong> A separate line of development within a repository</li>
+                <li><strong>Pull Request:</strong> A way to propose changes and collaborate with others</li>
+            </ul>
+
+            <div class="tip">
+                <strong>💡 Pro Tip:</strong> Think of Git as a time machine for your code - you can always go back to previous versions!
+            </div>
+        </section>
+
+        <section id="setup" class="lesson-section">
+            <h2>Getting Started</h2>
+            
+            <h3>Prerequisites</h3>
+            <ul class="checklist">
+                <li>Create a GitHub account at <a href="https://github.com">github.com</a></li>
+                <li>Install Git on your computer</li>
+                <li>Configure your Git identity</li>
+            </ul>
+
+            <h3>Initial Configuration</h3>
+            <div class="command">git config --global user.name "Your Name"</div>
+            <div class="command">git config --global user.email "your.email@example.com"</div>
+
+            <div class="warning">
+                <strong>⚠️ Important:</strong> Use the same email address as your GitHub account for proper attribution.
+            </div>
+        </section>
+
+        <section id="basics" class="lesson-section">
+            <h2>Essential Git Commands</h2>
+
+            <h3>Creating and Cloning Repositories</h3>
+            <div class="command">git init</div>
+            <p>Initialize a new Git repository in the current directory</p>
+
+            <div class="command">git clone https://github.com/username/repository.git</div>
+            <p>Download a repository from GitHub to your local machine</p>
+
+            <h3>Basic Workflow Commands</h3>
+            <div class="command">git status</div>
+            <p>Check the status of your working directory</p>
+
+            <div class="command">git add filename.txt</div>
+            <p>Stage a specific file for commit</p>
+
+            <div class="command">git add .</div>
+            <p>Stage all changed files for commit</p>
+
+            <div class="command">git commit -m "Your commit message"</div>
+            <p>Create a commit with a descriptive message</p>
+
+            <div class="command">git push origin main</div>
+            <p>Upload your commits to GitHub</p>
+
+            <div class="command">git pull origin main</div>
+            <p>Download and merge changes from GitHub</p>
+        </section>
+
+        <section id="workflow" class="lesson-section">
+            <h2>Standard GitHub Workflow</h2>
+
+            <h3>The Git Flow</h3>
+            <ol>
+                <li><strong>Clone or Pull:</strong> Get the latest version of the project</li>
+                <li><strong>Create Branch:</strong> Make a new branch for your feature</li>
+                <li><strong>Make Changes:</strong> Edit files and write code</li>
+                <li><strong>Stage Changes:</strong> Use <code>git add</code> to stage files</li>
+                <li><strong>Commit:</strong> Save your changes with a descriptive message</li>
+                <li><strong>Push:</strong> Upload your branch to GitHub</li>
+                <li><strong>Pull Request:</strong> Request to merge your changes</li>
+                <li><strong>Merge:</strong> Integrate changes into the main branch</li>
+            </ol>
+
+            <h3>Branching Commands</h3>
+            <div class="command">git branch feature-name</div>
+            <p>Create a new branch</p>
+
+            <div class="command">git checkout feature-name</div>
+            <p>Switch to a different branch</p>
+
+            <div class="command">git checkout -b feature-name</div>
+            <p>Create and switch to a new branch in one command</p>
+
+            <div class="command">git merge feature-name</div>
+            <p>Merge a branch into the current branch</p>
+        </section>
+
+        <section id="collaboration" class="lesson-section">
+            <h2>Collaborating with Others</h2>
+
+            <h3>Pull Requests</h3>
+            <p>Pull requests are the heart of collaboration on GitHub. They allow you to:</p>
+            <ul>
+                <li>Propose changes to a project</li>
+                <li>Discuss modifications with team members</li>
+                <li>Review code before it's merged</li>
+                <li>Track the history of changes</li>
+            </ul>
+
+            <h3>Best Practices</h3>
+            <div class="tip">
+                <ul>
+                    <li>Write clear, descriptive commit messages</li>
+                    <li>Create small, focused commits</li>
+                    <li>Use branches for new features</li>
+                    <li>Review code before merging</li>
+                    <li>Keep your repository organized with good folder structure</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="exercises" class="lesson-section">
+            <h2>Hands-On Exercises</h2>
+
+            <div class="exercise">
+                <h4>Exercise 1: Create Your First Repository</h4>
+                <ol>
+                    <li>Go to GitHub and create a new repository called "my-first-repo"</li>
+                    <li>Clone it to your local machine</li>
+                    <li>Create a README.md file</li>
+                    <li>Add, commit, and push your changes</li>
+                </ol>
+            </div>
+
+            <div class="exercise">
+                <h4>Exercise 2: Practice Branching</h4>
+                <ol>
+                    <li>Create a new branch called "feature-about"</li>
+                    <li>Add an about.html file</li>
+                    <li>Commit your changes</li>
+                    <li>Push the branch to GitHub</li>
+                    <li>Create a pull request to merge it into main</li>
+                </ol>
+            </div>
+
+            <div class="exercise">
+                <h4>Exercise 3: Collaborate</h4>
+                <ol>
+                    <li>Fork a classmate's repository</li>
+                    <li>Make improvements or add features</li>
+                    <li>Submit a pull request to their repository</li>
+                    <li>Review and discuss the changes</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="lesson-section">
+            <h2>Quick Reference</h2>
+            <div class="code-block">
+# Clone a repository
+git clone https://github.com/username/repo.git
+
+# Check status
+git status
+
+# Stage changes
+git add .
+
+# Commit changes
+git commit -m "Descriptive message"
+
+# Push to GitHub
+git push origin main
+
+# Create and switch to new branch
+git checkout -b feature-name
+
+# Merge branch
+git merge feature-name
+
+# Pull latest changes
+git pull origin main
+            </div>
+        </section>
+
+        <footer>
+            <p>Happy coding! 🚀 Remember: practice makes perfect with Git and GitHub.</p>
+            <p>Created for educational purposes | <a href="https://github.com">Visit GitHub</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple progress tracking
+        let progress = 0;
+        const sections = document.querySelectorAll('.lesson-section');
+        const progressFill = document.getElementById('progressFill');
+
+        // Simulate progress as user scrolls through sections
+        window.addEventListener('scroll', () => {
+            const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            progressFill.style.width = Math.min(scrollPercent, 100) + '%';
+        });
+
+        // Interactive checklist
+        document.querySelectorAll('.checklist li').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('completed');
+            });
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
